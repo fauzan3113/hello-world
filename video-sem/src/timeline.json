@@ -1,0 +1,434 @@
+{
+ "duration": 284.219,
+ "scenes": [
+  {
+   "key": "hook",
+   "title": "KASUS BETON",
+   "start": 0.0,
+   "lines": [
+    {
+     "cap": "Pernah lihat orang ngecor beton?",
+     "start": 0.3,
+     "end": 2.448
+    },
+    {
+     "cap": "Kadang lancar... kadang KACAU!",
+     "start": 2.608,
+     "end": 4.883
+    },
+    {
+     "cap": "Siapa biang keroknya? Yuk selidiki!",
+     "start": 5.043,
+     "end": 8.225
+    }
+   ],
+   "end": 8.835
+  },
+  {
+   "key": "project",
+   "title": "PROYEK ARUNIKA",
+   "start": 8.835,
+   "lines": [
+    {
+     "cap": "Proyek Gedung Kantor Arunika",
+     "start": 9.135,
+     "end": 11.329
+    },
+    {
+     "cap": "Beton terpasang tiap hari naik-turun",
+     "start": 11.489,
+     "end": 13.985
+    },
+    {
+     "cap": "Rata-rata 91 m³/hari, meleset ±26 m³",
+     "start": 14.145,
+     "end": 20.542
+    }
+   ],
+   "end": 21.152
+  },
+  {
+   "key": "suspects",
+   "title": "4 TERSANGKA",
+   "start": 21.152,
+   "lines": [
+    {
+     "cap": "Ada 4 tersangka!",
+     "start": 21.452,
+     "end": 23.089
+    },
+    {
+     "cap": "1. Pasokan beton (KS)",
+     "start": 23.249,
+     "end": 26.732
+    },
+    {
+     "cap": "2. Kesiapan operasi (KO)",
+     "start": 26.892,
+     "end": 31.223
+    },
+    {
+     "cap": "3. Koordinasi pelaksanaan (KP)",
+     "start": 31.383,
+     "end": 34.773
+    },
+    {
+     "cap": "4. Pengelolaan lingkungan (PL)",
+     "start": 34.933,
+     "end": 39.054
+    },
+    {
+     "cap": "Yang kena: Kinerja pengecoran (KJ)",
+     "start": 39.214,
+     "end": 43.672
+    }
+   ],
+   "end": 44.282
+  },
+  {
+   "key": "latent",
+   "title": "KONSTRUK LATEN",
+   "start": 44.282,
+   "lines": [
+    {
+     "cap": "Tapi ada masalah...",
+     "start": 44.582,
+     "end": 45.999
+    },
+    {
+     "cap": "\"Siap\" itu nggak punya satuan",
+     "start": 46.159,
+     "end": 50.315
+    },
+    {
+     "cap": "Namanya: KONSTRUK LATEN",
+     "start": 50.475,
+     "end": 56.443
+    },
+    {
+     "cap": "Diintip lewat 3 pertanyaan",
+     "start": 56.603,
+     "end": 60.376
+    },
+    {
+     "cap": "60 orang × 15 pertanyaan, skor 1–5",
+     "start": 60.536,
+     "end": 65.47
+    },
+    {
+     "cap": "Panah: konstruk → pertanyaan (reflektif)",
+     "start": 65.63,
+     "end": 71.749
+    }
+   ],
+   "end": 72.359
+  },
+  {
+   "key": "why",
+   "title": "KENAPA PLS-SEM?",
+   "start": 72.359,
+   "lines": [
+    {
+     "cap": "Alatnya: SEM",
+     "start": 72.659,
+     "end": 76.885
+    },
+    {
+     "cap": "Ukur hantunya + cari hubungannya",
+     "start": 77.045,
+     "end": 81.329
+    },
+    {
+     "cap": "Kenapa PLS-SEM?",
+     "start": 81.489,
+     "end": 84.287
+    },
+    {
+     "cap": "60 orang buat ±35 parameter",
+     "start": 84.447,
+     "end": 89.184
+    },
+    {
+     "cap": "Idealnya 5–10 orang per parameter",
+     "start": 89.344,
+     "end": 93.744
+    },
+    {
+     "cap": "Data nggak normal di 15 pertanyaan",
+     "start": 93.904,
+     "end": 97.282
+    },
+    {
+     "cap": "Dihitung di SmartPLS 4",
+     "start": 97.442,
+     "end": 101.668
+    }
+   ],
+   "end": 102.278
+  },
+  {
+   "key": "algo",
+   "title": "CARA KERJANYA",
+   "start": 102.278,
+   "lines": [
+    {
+     "cap": "Cara kerjanya: muter-muter",
+     "start": 102.578,
+     "end": 105.017
+    },
+    {
+     "cap": "① 3 jawaban → 1 skor",
+     "start": 105.177,
+     "end": 108.276
+    },
+    {
+     "cap": "② Skor dihubungkan (regresi)",
+     "start": 108.436,
+     "end": 111.559
+    },
+    {
+     "cap": "③ Bobot diperbaiki, ulang lagi",
+     "start": 111.719,
+     "end": 115.504
+    },
+    {
+     "cap": "Berhenti di putaran ke-11",
+     "start": 115.664,
+     "end": 120.436
+    }
+   ],
+   "end": 121.046
+  },
+  {
+   "key": "measure",
+   "title": "CEK ALAT UKUR",
+   "start": 121.046,
+   "lines": [
+    {
+     "cap": "Cek alat ukurnya dulu!",
+     "start": 121.346,
+     "end": 127.163
+    },
+    {
+     "cap": "Muatan terlemah 0,709 (≥ 0,70)",
+     "start": 127.323,
+     "end": 132.942
+    },
+    {
+     "cap": "AVE terendah 0,622 (≥ 0,50)",
+     "start": 133.102,
+     "end": 137.049
+    },
+    {
+     "cap": "ρC terendah 0,831 (≥ 0,70)",
+     "start": 137.209,
+     "end": 140.17
+    },
+    {
+     "cap": "HTMT tertinggi 0,822 (< 0,90)",
+     "start": 140.33,
+     "end": 143.882
+    },
+    {
+     "cap": "Cronbach α KS = 0,698 (tipis!)",
+     "start": 144.042,
+     "end": 149.313
+    },
+    {
+     "cap": "ρA 0,719 & ρC 0,831 lolos → tetap dipakai",
+     "start": 149.473,
+     "end": 154.303
+    }
+   ],
+   "end": 154.913
+  },
+  {
+   "key": "boot",
+   "title": "BOOTSTRAPPING",
+   "start": 154.913,
+   "lines": [
+    {
+     "cap": "Lanjut: Bootstrapping",
+     "start": 155.213,
+     "end": 156.792
+    },
+    {
+     "cap": "Data diacak ulang 5000 kali",
+     "start": 156.952,
+     "end": 160.934
+    },
+    {
+     "cap": "Hasilnya: nilai p",
+     "start": 161.094,
+     "end": 165.286
+    },
+    {
+     "cap": "p < 0,05 → NYATA",
+     "start": 165.446,
+     "end": 169.637
+    },
+    {
+     "cap": "Ingat: 11 ≠ 5000",
+     "start": 169.797,
+     "end": 176.008
+    }
+   ],
+   "end": 176.618
+  },
+  {
+   "key": "reveal",
+   "title": "PENGUMUMAN",
+   "start": 176.618,
+   "lines": [
+    {
+     "cap": "Siapa pelakunya?",
+     "start": 176.918,
+     "end": 179.136
+    },
+    {
+     "cap": "Pasokan: γ 0,176 · p 0,158 ✗",
+     "start": 179.296,
+     "end": 183.789
+    },
+    {
+     "cap": "Lingkungan: γ 0,181 · p 0,075 ✗",
+     "start": 183.949,
+     "end": 188.163
+    },
+    {
+     "cap": "Kesiapan: γ 0,321 · p 0,005 ✓",
+     "start": 188.323,
+     "end": 194.674
+    },
+    {
+     "cap": "Koordinasi: γ 0,308 · p 0,041 ✓",
+     "start": 194.834,
+     "end": 201.15
+    }
+   ],
+   "end": 201.76
+  },
+  {
+   "key": "r2",
+   "title": "R² = 54%",
+   "start": 201.76,
+   "lines": [
+    {
+     "cap": "R² 0,539 → 54% terjelaskan",
+     "start": 202.06,
+     "end": 206.599
+    },
+    {
+     "cap": "46% sisanya: hal lain",
+     "start": 206.759,
+     "end": 210.776
+    },
+    {
+     "cap": "f² 0,045–0,138: semua kecil",
+     "start": 210.936,
+     "end": 216.323
+    }
+   ],
+   "end": 216.933
+  },
+  {
+   "key": "twist",
+   "title": "PLOT TWIST",
+   "start": 216.933,
+   "lines": [
+    {
+     "cap": "PLOT TWIST!",
+     "start": 217.233,
+     "end": 219.253
+    },
+    {
+     "cap": "Pasokan sendirian: p 0,00035 → NYATA",
+     "start": 219.413,
+     "end": 224.963
+    },
+    {
+     "cap": "Koordinasi masuk → pengaruhnya hilang",
+     "start": 225.123,
+     "end": 228.42
+    },
+    {
+     "cap": "Korelasi 0,561 · VIF 1,513 (aman)",
+     "start": 228.58,
+     "end": 236.684
+    },
+    {
+     "cap": "Pasokan lancar = buah koordinasi bagus",
+     "start": 236.844,
+     "end": 241.511
+    },
+    {
+     "cap": "Arah dibalik: R² sama persis 0,5344",
+     "start": 241.671,
+     "end": 248.115
+    },
+    {
+     "cap": "Benahi koordinasi → pasokan ikut beres",
+     "start": 248.275,
+     "end": 252.199
+    }
+   ],
+   "end": 252.809
+  },
+  {
+   "key": "limits",
+   "title": "CATATAN JUJUR",
+   "start": 252.809,
+   "lines": [
+    {
+     "cap": "Catatan jujur",
+     "start": 253.109,
+     "end": 254.85
+    },
+    {
+     "cap": "SRMR 0,092 > 0,08 → diterima, belum bagus",
+     "start": 255.01,
+     "end": 262.963
+    },
+    {
+     "cap": "Koordinasi: bukti lemah (selang memuat 0)",
+     "start": 263.123,
+     "end": 267.477
+    },
+    {
+     "cap": "Data 1 waktu → keterkaitan, bukan sebab-akibat",
+     "start": 267.637,
+     "end": 272.792
+    }
+   ],
+   "end": 273.402
+  },
+  {
+   "key": "outro",
+   "title": "KESIMPULAN",
+   "start": 273.402,
+   "lines": [
+    {
+     "cap": "Mau ngecor lancar?",
+     "start": 273.702,
+     "end": 275.873
+    },
+    {
+     "cap": "Siapin alat & tim!",
+     "start": 276.033,
+     "end": 277.728
+    },
+    {
+     "cap": "Kompakin koordinasi!",
+     "start": 277.888,
+     "end": 279.85
+    },
+    {
+     "cap": "Simpan & share ke temen sekelompok",
+     "start": 280.01,
+     "end": 283.609
+    }
+   ],
+   "end": 284.219
+  }
+ ]
+}
