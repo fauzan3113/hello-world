@@ -1,0 +1,356 @@
+{
+ "duration": 202.299,
+ "scenes": [
+  {
+   "key": "n_intro",
+   "title": "BENANG MERAH",
+   "start": 0.0,
+   "lines": [
+    {
+     "cap": "Proyek ini berangkat dari satu masalah",
+     "start": 0.25,
+     "end": 2.468
+    },
+    {
+     "cap": "Pengecoran belum stabil",
+     "start": 2.588,
+     "end": 4.075
+    },
+    {
+     "cap": "Beton terpasang rata-rata 91 ± 26 m³/hari",
+     "start": 4.195,
+     "end": 10.121
+    }
+   ],
+   "end": 10.641
+  },
+  {
+   "key": "n_stat",
+   "title": "STATISTIK · PENYEBAB",
+   "start": 10.641,
+   "lines": [
+    {
+     "cap": "Analisis statistik menunjukkan penyebabnya",
+     "start": 10.891,
+     "end": 13.422
+    },
+    {
+     "cap": "Truk mixer & kesiapan operasi → produksi naik",
+     "start": 13.542,
+     "end": 17.328
+    },
+    {
+     "cap": "Waktu tunggu & curah hujan → produksi tertekan",
+     "start": 17.448,
+     "end": 20.36
+    }
+   ],
+   "end": 20.88
+  },
+  {
+   "key": "spc",
+   "title": "SPC · MEMPERKUAT",
+   "start": 20.88,
+   "lines": [
+    {
+     "cap": "SPC memperkuat temuan itu",
+     "start": 21.13,
+     "end": 23.108
+    },
+    {
+     "cap": "Penyimpangan: waktu tunggu",
+     "start": 23.228,
+     "end": 25.894
+    },
+    {
+     "cap": "Penyimpangan: kesiapan operasi",
+     "start": 26.014,
+     "end": 27.301
+    },
+    {
+     "cap": "Penyimpangan: hujan",
+     "start": 27.421,
+     "end": 28.227
+    },
+    {
+     "cap": "= hari-hari volume beton rendah",
+     "start": 28.347,
+     "end": 31.159
+    }
+   ],
+   "end": 31.679
+  },
+  {
+   "key": "reveal",
+   "title": "SEM · MEMPERSEMPIT FOKUS",
+   "start": 31.679,
+   "lines": [
+    {
+     "cap": "SEM mempersempit fokus",
+     "start": 31.929,
+     "end": 34.427
+    },
+    {
+     "cap": "Dari semua faktor…",
+     "start": 34.547,
+     "end": 35.813
+    },
+    {
+     "cap": "hanya kesiapan operasi",
+     "start": 35.933,
+     "end": 37.586
+    },
+    {
+     "cap": "dan koordinasi pelaksanaan",
+     "start": 37.706,
+     "end": 39.598
+    },
+    {
+     "cap": "yang nyata → perbaikan diarahkan ke sana",
+     "start": 39.718,
+     "end": 45.85
+    }
+   ],
+   "opts": {
+    "lineOf": [
+     1,
+     2,
+     3,
+     1
+    ]
+   },
+   "end": 46.37
+  },
+  {
+   "key": "fc",
+   "title": "PERAMALAN · BERAPA DIKEJAR",
+   "start": 46.37,
+   "lines": [
+    {
+     "cap": "Setelah tahu apa yang perlu dibenahi…",
+     "start": 46.62,
+     "end": 48.855
+    },
+    {
+     "cap": "…berapa yang harus dikejar?",
+     "start": 48.975,
+     "end": 52.336
+    },
+    {
+     "cap": "Acuan kebutuhan ±107,14 m³/hari",
+     "start": 52.456,
+     "end": 58.296
+    },
+    {
+     "cap": "Uji terhadap kapasitas yang tersedia",
+     "start": 58.416,
+     "end": 62.875
+    }
+   ],
+   "opts": {
+    "capLabel": true
+   },
+   "end": 63.395
+  },
+  {
+   "key": "lp2",
+   "title": "OPTIMASI · KAPASITAS",
+   "start": 63.395,
+   "lines": [
+    {
+     "cap": "Di titik itu optimasi bekerja",
+     "start": 63.645,
+     "end": 65.771
+    },
+    {
+     "cap": "Hasilnya menunjukkan…",
+     "start": 65.891,
+     "end": 67.287
+    },
+    {
+     "cap": "Tukang & crane masih punya sisa",
+     "start": 67.407,
+     "end": 69.814
+    },
+    {
+     "cap": "Bekisting 100% → pembatas",
+     "start": 69.934,
+     "end": 74.0
+    },
+    {
+     "cap": "Tambah tenaga ≠ solusi · tertahan di bekisting & plywood",
+     "start": 74.12,
+     "end": 84.292
+    }
+   ],
+   "end": 84.812
+  },
+  {
+   "key": "eoq",
+   "title": "PERSEDIAAN · BUKAN SEKADAR BIAYA",
+   "start": 84.812,
+   "lines": [
+    {
+     "cap": "Karena itu, pengendalian persediaan…",
+     "start": 85.062,
+     "end": 87.376
+    },
+    {
+     "cap": "…bukan sekadar menekan biaya pesan & simpan",
+     "start": 87.496,
+     "end": 90.995
+    },
+    {
+     "cap": "Persediaan menjaga kapasitas hasil optimasi",
+     "start": 91.115,
+     "end": 96.643
+    }
+   ],
+   "opts": {
+    "noSS": true
+   },
+   "end": 97.163
+  },
+  {
+   "key": "n_two",
+   "title": "HUBUNGAN DUA ARAH",
+   "start": 97.163,
+   "lines": [
+    {
+     "cap": "Hubungannya dua arah",
+     "start": 97.413,
+     "end": 98.752
+    },
+    {
+     "cap": "Optimasi → material paling kritis dijaga",
+     "start": 98.872,
+     "end": 102.799
+    },
+    {
+     "cap": "Ketidakpastian: pasokan telat · permintaan fluktuatif",
+     "start": 102.919,
+     "end": 109.22
+    },
+    {
+     "cap": "→ hasil optimasi tak tercapai di lapangan",
+     "start": 109.34,
+     "end": 113.025
+    },
+    {
+     "cap": "Safety stock & ROP = penjaga rencana produksi",
+     "start": 113.145,
+     "end": 119.155
+    }
+   ],
+   "end": 119.675
+  },
+  {
+   "key": "topsis",
+   "title": "AHP–TOPSIS · PEMASOK",
+   "start": 119.675,
+   "lines": [
+    {
+     "cap": "Keandalan persediaan bergantung pada pemasok",
+     "start": 119.925,
+     "end": 126.065
+    },
+    {
+     "cap": "Memilih pemasok beton paling layak",
+     "start": 126.185,
+     "end": 129.096
+    },
+    {
+     "cap": "Vendor A utama · Vendor C alternatif",
+     "start": 129.216,
+     "end": 133.325
+    }
+   ],
+   "opts": {
+    "noSlider": true,
+    "recAt": 2
+   },
+   "end": 133.845
+  },
+  {
+   "key": "n_time",
+   "title": "KOREKSI · BOBOT WAKTU",
+   "start": 133.845,
+   "lines": [
+    {
+     "cap": "Kaitkan lagi dengan temuan awal",
+     "start": 134.095,
+     "end": 137.852
+    },
+    {
+     "cap": "Bobot waktu AHP hanya 12,30%",
+     "start": 137.972,
+     "end": 141.836
+    },
+    {
+     "cap": "Regresi: +1 menit tunggu → −0,46 m³ beton",
+     "start": 141.956,
+     "end": 150.1
+    },
+    {
+     "cap": "SPC: penyimpangan waktu tunggu (SG 3)",
+     "start": 150.22,
+     "end": 153.74
+    },
+    {
+     "cap": "Pemasok lambat = produktivitas turun → tinjau bobot",
+     "start": 153.86,
+     "end": 159.842
+    },
+    {
+     "cap": "Sensitivitas: seberapa jauh bobot boleh naik",
+     "start": 159.962,
+     "end": 165.338
+    },
+    {
+     "cap": "Vendor A tetap unggul sampai bobot waktu ±27,67%",
+     "start": 165.458,
+     "end": 172.147
+    }
+   ],
+   "end": 172.667
+  },
+  {
+   "key": "n_cycle",
+   "title": "ALUR MELINGKAR",
+   "start": 172.667,
+   "lines": [
+    {
+     "cap": "Alurnya melingkar & saling mengoreksi",
+     "start": 172.917,
+     "end": 175.916
+    },
+    {
+     "cap": "Statistik + SEM → APA yang diperbaiki",
+     "start": 176.036,
+     "end": 179.941
+    },
+    {
+     "cap": "Peramalan + Optimasi → BERAPA & seberapa mampu",
+     "start": 180.061,
+     "end": 185.637
+    },
+    {
+     "cap": "Inventori + Pemasok → MENJAGA terlaksana",
+     "start": 185.757,
+     "end": 190.505
+    },
+    {
+     "cap": "Efisiensi biaya · Produktivitas · Kontinuitas",
+     "start": 190.625,
+     "end": 196.35
+    },
+    {
+     "cap": "Seimbang: tak ada keputusan yang diambil sendirian",
+     "start": 196.47,
+     "end": 201.779
+    }
+   ],
+   "end": 202.299
+  }
+ ]
+}

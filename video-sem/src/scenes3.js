@@ -1,0 +1,86 @@
+// ================= SCENES v3 (naskah integrasi) =================
+function clockM(){const g=new THREE.Group();const f=mesh(new THREE.CylinderGeometry(.45,.45,.1,32),std(0xffffff));f.rotation.x=Math.PI/2;const r=mesh(new THREE.TorusGeometry(.45,.05,10,32),std(C.red));
+ const h1=mesh(new THREE.BoxGeometry(.04,.3,.04),std(0x14141c));h1.position.set(0,.13,.07);const h2=mesh(new THREE.BoxGeometry(.03,.38,.03),std(0x14141c));h2.position.set(0,.17,.08);const pv=new THREE.Group();pv.position.z=.02;pv.add(h2);g.add(f,r,h1,pv);g.userData.hand=pv;g.userData.base=g.scale.clone();return g}
+mk('n_intro',g=>{const b=building(7);b.position.set(-2.6,0,-3);g.add(b);
+ const vals=[];for(let i=0;i<26;i++)vals.push(clamp(91+26*(Math.sin(i*1.7)*.8+Math.sin(i*.63+1)*.6+(rnd()-.5)*.8),43,157));
+ const bars=vals.map((v,i)=>{const m=mesh(new THREE.BoxGeometry(.13,1,.3),std(v>=91?C.blue:C.orange));m.position.set(-1.7+i*.16,0,1.2);g.add(m);return m});
+ const band=new THREE.Mesh(new THREE.BoxGeometry(4.4,52/40,.5),new THREE.MeshBasicMaterial({color:C.yellow,transparent:true,opacity:.3,depthWrite:false}));band.position.set(.3,91/40,1.2);g.add(band);
+ const mean=mesh(new THREE.BoxGeometry(4.5,.05,.55),std(C.red,{e:C.red,ei:.5}),false);mean.position.set(.3,91/40,1.2);g.add(mean);
+ const t1=label(['SATU','MASALAH'],{size:90,weight:900,color:'#ffe14d',stroke:18,pad:10,scale:.75});t1.position.set(0,5.4,0);g.add(t1);
+ const t2=label('PENGECORAN BELUM STABIL',{size:54,bg:'#c0262d',scale:.65});t2.position.set(0,5.4,0);g.add(t2);
+ const t3=label('91 ± 26 m³ / hari',{size:64,bg:'#14141c',color:'#ffe14d',scale:.75});t3.position.set(.3,4.6,1.2);g.add(t3);
+ const tr=truck();tr.scale.setScalar(.5);tr.position.set(0,0,3);g.add(tr);
+ return (lt,L)=>{b.userData.floors.forEach((f,i)=>{const p=eout(seg(lt,i*.12,.5));f.visible=p>0;f.position.y=i+(1-p)*2});pop(t1,seg(lt,0,.5)*(1-seg(lt,L[1],.3)));pop(t2,seg(lt,L[1],.5)*(1-seg(lt,L[2]+.2,.3)));
+  bars.forEach((m,i)=>{const p=eout(seg(lt,L[1]+i*.04,.5));setH(m,vals[i]/40*p*(1+Math.sin(lt*3+i*.7)*.05))});const p3=seg(lt,L[2],.6);band.visible=mean.visible=p3>0;band.scale.y=Math.max(.01,eout(p3));mean.scale.x=Math.max(.01,eout(p3));pop(t3,seg(lt,L[2]+.3,.5));
+  tr.position.x=lerp(-6,6,(lt%7)/7);tr.userData.drum.rotation.y=lt*4;return {pos:V(Math.sin(lt*.2)*1.2,3.8,10.5),look:V(0,2.8,0)}}});
+
+mk('n_stat',g=>{const blk=mesh(new THREE.BoxGeometry(1.4,1,1.4),std(0xb9b4ab));g.add(blk);const bl=label('BETON TERPASANG',{size:42,weight:900,color:'#fff',stroke:8,pad:4,scale:.5});g.add(bl);
+ const tr=truck();tr.scale.setScalar(.4);tr.position.set(-2.0,0,1.2);tr.userData.base=tr.scale.clone();const hh=hardhat();hh.position.set(2.0,.35,1.2);hh.userData.base=hh.scale.clone();g.add(tr,hh);
+ const ck=clockM();ck.position.set(-1.7,5.0,.5);g.add(ck);const cl=cloud(true);cl.position.set(1.7,5.1,.5);g.add(cl);const rn=rain(30,1,1.6);rn.position.set(1.7,4.8,.5);g.add(rn);
+ const ap=[arrow(C.green,.09),arrow(C.green,.09)],an=[arrow(C.red,.09),arrow(C.red,.09)];[...ap,...an].forEach(a=>g.add(a));
+ const lp=label(['truk mixer + kesiapan','→ produksi NAIK'],{size:42,bg:'#2fa84f',scale:.58}),ln=label(['waktu tunggu + hujan','→ produksi TERTEKAN'],{size:42,bg:'#c0262d',scale:.58});g.add(lp,ln);
+ const l1=label('truk mixer',{size:36,bg:'#ffffff',color:'#14141c',scale:.45}),l2=label('kesiapan',{size:36,bg:'#ffffff',color:'#14141c',scale:.45}),l3=label('waktu tunggu',{size:36,bg:'#ffffff',color:'#14141c',scale:.45}),l4=label('hujan',{size:36,bg:'#ffffff',color:'#14141c',scale:.45});
+ l1.position.set(-2.0,-.3,1.5);l2.position.set(2.0,-.3,1.5);l3.position.set(-1.7,5.75,.6);l4.position.set(1.7,5.85,.6);g.add(l1,l2,l3,l4);
+ return (lt,L)=>{const up=eout(seg(lt,L[1]+.4,.8)),dn=eout(seg(lt,L[2]+.4,.8));const h=1.2+up*1.0-dn*.8+Math.sin(lt*3)*.03;setH(blk,h,0);bl.visible=true;bl.scale.copy(bl.userData.base);bl.position.set(0,h+.35,.8);
+  pop(tr,seg(lt,L[1],.5));pop(hh,seg(lt,L[1]+.2,.5));pop(l1,seg(lt,L[1]+.1,.4));pop(l2,seg(lt,L[1]+.3,.4));tr.userData.drum.rotation.y=lt*4;hh.rotation.y=lt;
+  setArrow(ap[0],V(-1.6,.9,1.0),V(-.6,h*.6,.4),eout(seg(lt,L[1]+.3,.6)),.08);setArrow(ap[1],V(1.6,.9,1.0),V(.6,h*.6,.4),eout(seg(lt,L[1]+.5,.6)),.08);
+  pop(ck,seg(lt,L[2],.5));ck.userData.hand.rotation.z=-lt*3;pop(cl,seg(lt,L[2]+.2,.5));rn.visible=lt>L[2]+.3;rn.userData.update(lt);pop(l3,seg(lt,L[2]+.1,.4));pop(l4,seg(lt,L[2]+.3,.4));
+  setArrow(an[0],V(-1.5,4.4,.5),V(-.4,h+.1,.2),eout(seg(lt,L[2]+.3,.6)),.08);setArrow(an[1],V(1.5,4.3,.5),V(.4,h+.1,.2),eout(seg(lt,L[2]+.5,.6)),.08);
+  lp.position.set(-1.2,1.9,1.4);pop(lp,seg(lt,L[1]+.8,.4)*(1-seg(lt,L[2],.3)));ln.position.set(1.1,3.6,1.2);pop(ln,seg(lt,L[2]+.9,.4));
+  return {pos:V(Math.sin(lt*.2)*1.2,3.4,10.2),look:V(0,2.7,0)}}});
+
+mk('n_two',g=>{const OP=V(-1.5,3.6,0),IN=V(1.5,3.6,0);const op=ball(C.green,.7),inv=ball(C.orange,.7);op.position.copy(OP);inv.position.copy(IN);g.add(op,inv);
+ const ol=label('OPTIMASI',{size:44,weight:900,color:'#fff',stroke:9,pad:4,scale:.52}),il=label('INVENTORI',{size:44,weight:900,color:'#fff',stroke:9,pad:4,scale:.52});g.add(ol,il);
+ const pw=plywood(8);pw.scale.setScalar(.6);pw.position.set(1.5,2.4,.4);pw.userData.base=pw.scale.clone();g.add(pw);
+ const a1=arrow(C.green,.08),a2=arrow(C.red,.08);g.add(a1,a2);
+ const t1=label(['material paling kritis:','bekisting / plywood'],{size:40,bg:'#2fa84f',scale:.55});t1.position.set(0,5.4,0);g.add(t1);
+ const t2=label(['pasokan telat','permintaan fluktuatif'],{size:40,bg:'#c0262d',scale:.55});t2.position.set(0,1.75,.3);g.add(t2);
+ const t3=label('TARGET MELESET!',{size:56,weight:900,color:'#ff4d4d',stroke:12,pad:4,scale:.62});t3.position.set(-1.5,5.2,0);g.add(t3);
+ const sh=new THREE.Mesh(new THREE.SphereGeometry(2.6,40,24,0,Math.PI*2,0,Math.PI/2),new THREE.MeshPhysicalMaterial({color:0x7fd1ff,transparent:true,opacity:.22,roughness:.1,side:THREE.DoubleSide,depthWrite:false}));sh.position.set(0,1.9,0);sh.scale.set(1.2,1.25,.7);g.add(sh);
+ const t4=label(['SAFETY STOCK + ROP','= penjaga rencana produksi ✓'],{size:44,bg:'#0b2e4f',colors:['#ffe14d','#fff'],scale:.6});t4.position.set(0,5.6,.5);g.add(t4);
+ const two=label('⇄ DUA ARAH',{size:60,weight:900,color:'#ffe14d',stroke:12,pad:4,scale:.68});two.position.set(0,5.4,0);g.add(two);
+ return (lt,L)=>{pop(op,seg(lt,0,.5));pop(inv,seg(lt,.2,.5));[ol,il].forEach((l,i)=>{l.visible=true;l.scale.copy(l.userData.base);l.position.copy(i?inv.position:op.position)});pop(two,seg(lt,.3,.4)*(1-seg(lt,L[1],.3)));
+  setArrow(a1,V(-1.0,4.25,0),V(1.0,4.25,0),eout(seg(lt,L[1],.6)),.08);pop(t1,seg(lt,L[1]+.4,.4)*(1-seg(lt,L[2],.3)));pop(pw,seg(lt,L[1]+.3,.5));pw.rotation.y=lt*.6;
+  setArrow(a2,V(1.0,2.95,0),V(-1.0,2.95,0),eout(seg(lt,L[2],.6)),.08);pop(t2,seg(lt,L[2]+.4,.4)*(1-seg(lt,L[4],.3)));
+  const bad=lt>L[3]&&lt<L[4];op.position.copy(OP).add(V(bad?Math.sin(lt*40)*.05:0,0,0));op.material.color.setHex(bad?C.red:C.green);pop(t3,bad?seg(lt,L[3]+.2,.4):0);
+  sh.visible=lt>L[4];sh.material.opacity=.22*eout(seg(lt,L[4],.6));pop(t4,seg(lt,L[4]+.5,.4));op.material.emissiveIntensity=lt>L[4]?.3:.08;inv.material.emissiveIntensity=lt>L[4]?.3:.08;
+  return {pos:V(Math.sin(lt*.2)*1.2,3.8,9.6),look:V(0,3.2,0)}}});
+
+mk('n_time',g=>{const K=[['Quality',.3918,C.orange],['Env',.2915,C.green],['Cost',.1937,C.blue],['Time',.1230,C.teal]];
+ const P=K.map(([n,w,c],i)=>{const m=bar3(c,.5,.5);m.position.x=-2.3+i*.7;g.add(m);const l=label(n,{size:34,bg:'#ffffff',color:'#14141c',scale:.42});l.position.set(-2.3+i*.7,-.3,.5);g.add(l);m.userData={l,w};return m});
+ const tv=counter(520,200);tv.scale.set(1.4,.54,1);g.add(tv);
+ const hd=label('BOBOT AHP',{size:44,bg:'#0b2e4f',scale:.55});hd.position.set(-1.25,4.6,0);g.add(hd);
+ const ra=arrow(C.red,.11);g.add(ra);const rl=label(['Regresi:','+1 menit tunggu','→ −0,46 m³ beton'],{size:38,bg:'#c0262d',scale:.5});rl.position.set(1.7,5.0,.3);g.add(rl);
+ const sp=new THREE.Group();sp.position.set(1.7,1.0,0);g.add(sp);const spts=[0,.1,.9,.15,.2,.12,.3,.08];const sv=spts.map((v,i)=>V(-.9+i*.26,v*1.1,0));
+ const sseg=sv.slice(1).map((p,i)=>{const a=arrow(0x0b2e4f,.02);a.userData.hd.visible=false;sp.add(a);return a});const ucl=new THREE.Mesh(new THREE.BoxGeometry(2.1,.025,.02),new THREE.MeshBasicMaterial({color:C.red}));ucl.position.y=.8;sp.add(ucl);
+ const sring=new THREE.Mesh(new THREE.TorusGeometry(.16,.025,8,30),new THREE.MeshBasicMaterial({color:C.red}));sring.position.copy(sv[2]);sp.add(sring);const sl=label('SPC: waktu tunggu SG 3',{size:36,bg:'#14141c',color:'#ffe14d',scale:.48});sl.position.set(0,1.45,.2);sp.add(sl);
+ const tr=truck();tr.scale.setScalar(.38);g.add(tr);const pl=label(['pemasok lambat','→ produktivitas ↓','→ tinjau bobot waktu!'],{size:38,bg:'#f28c28',scale:.5});pl.position.set(1.6,3.2,.4);g.add(pl);
+ const lim=new THREE.Mesh(new THREE.BoxGeometry(1.0,.04,.7),new THREE.MeshBasicMaterial({color:C.red,transparent:true,opacity:.85}));lim.position.set(-2.3+3*.7,.2767*9,0);g.add(lim);
+ const ll=label(['A tetap unggul','sampai ±27,67%'],{size:44,bg:'#2fa84f',scale:.6});ll.position.set(1.2,3.6,.3);g.add(ll);const cr=label('♛ Vendor A',{size:46,bg:'#f28c28',scale:.55});cr.position.set(1.2,4.5,.3);g.add(cr);
+ return (lt,L)=>{pop(hd,seg(lt,0,.4));let tw=K[3][1];if(lt>L[5])tw=lerp(.123,.2767,eio(seg(lt,L[5]+.3,(L[6]-L[5])+1.2)));
+  P.forEach((m,i)=>{const p=eout(seg(lt,.2+i*.15,.6));const w=i===3?tw:m.userData.w;setH(m,w*9*p);pop(m.userData.l,seg(lt,.3+i*.15,.4));m.material.emissiveIntensity=i===3&&lt>L[1]?.4+.3*Math.sin(lt*6):.08});
+  tv.position.set(P[3].position.x,tw*9+.45,.4);tv.visible=lt>L[1];tv.userData.draw(fmtc((tw*100).toFixed(2))+'%','bobot waktu',lt>L[5]?'#7bd389':'#ff8080');
+  const rs=lt>L[2]-.1&&lt<L[4];setArrow(ra,V(1.7,4.3,0),V(1.7,3.3,0),rs?eout(seg(lt,L[2],.6)):0,.11);pop(rl,rs?seg(lt,L[2]+.3,.4):0);
+  const ss=lt>L[3]-.1&&lt<L[5];sp.visible=ss;sseg.forEach((a,i)=>setArrow(a,sv[i],sv[i+1],ss?clamp((lt-L[3]-i*.12)/.12):0,.02));sseg.forEach(a=>a.userData.hd.visible=false);sring.visible=ss&&lt>L[3]+.9;pop(sl,ss?seg(lt,L[3]+.5,.4):0);
+  const ts=lt>L[4]&&lt<L[5];tr.visible=ts;tr.position.set(lerp(3.5,2.2,clamp((lt-L[4])/6)),0,1.4);tr.userData.drum.rotation.y=lt;pop(pl,ts?seg(lt,L[4]+.3,.4):0);
+  lim.visible=lt>L[6];lim.scale.x=Math.max(.01,eout(seg(lt,L[6],.5)));pop(ll,seg(lt,L[6]+.4,.4));pop(cr,seg(lt,L[6]+.8,.4));
+  return {pos:V(Math.sin(lt*.2)*1.0,3.4,10),look:V(0,2.6,0)}}});
+
+mk('n_cycle',g=>{const cy=3.9,R=1.75;const nodes=[[90,C.blue,['APA?','Statistik + SEM']],[-30,C.green,['BERAPA?','Peramalan + Optimasi']],[210,C.orange,['MENJAGA','Inventori + Pemasok']]].map(([a,c,t])=>{const r=a*Math.PI/180;const b=ball(c,.5);b.position.set(Math.cos(r)*R,cy+Math.sin(r)*R,0);g.add(b);
+  const l=label(t,{size:40,bg:'#'+c.toString(16).padStart(6,'0'),scale:.52});l.position.copy(b.position).add(V(0,a===90?.85:-.85,.3));g.add(l);b.userData.l=l;return b});
+ const ring=mesh(new THREE.TorusGeometry(R,.05,12,120),std(0xffffff,{e:0xffffff,ei:.3}),false);ring.position.y=cy;g.add(ring);
+ const parts=[...Array(18)].map(()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.07,10,8),new THREE.MeshBasicMaterial({color:0xfff27a}));g.add(m);return m});
+ const mid=label(['saling','mengoreksi'],{size:44,weight:900,color:'#fff',stroke:9,pad:4,scale:.5});mid.position.set(0,cy,0);g.add(mid);
+ const beam=new THREE.Group();beam.position.set(0,1.3,.8);g.add(beam);const piv=mesh(new THREE.ConeGeometry(.25,.5,4),std(0x555a66));piv.position.set(0,1.05,.8);g.add(piv);
+ const bm=mesh(new THREE.BoxGeometry(4.0,.08,.35),std(0x8c96a3,{m:.4}));beam.add(bm);
+ const goals=[['Efisiensi','biaya',C.blue],['Produkti-','vitas',C.green],['Kontinuitas','pekerjaan',C.orange]].map(([a,b,c],i)=>{const k=mesh(new THREE.CylinderGeometry(.32,.32,.15,28),std(c,{m:.3}));k.position.set(-1.6+i*1.6,.13,0);beam.add(k);
+  const l=label([a+b],{size:34,bg:'#ffffff',color:'#14141c',scale:.45});l.position.set(-1.6+i*1.6,.6,.2);beam.add(l);k.userData.l=l;k.userData.base=k.scale.clone();return k});
+ const fin=label('SEIMBANG ✓',{size:60,weight:900,color:'#7bd389',stroke:12,pad:4,scale:.62});fin.position.set(0,6.4,0);g.add(fin);
+ const conf=[];for(let i=0;i<90;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(.12,.07),new THREE.MeshBasicMaterial({color:[C.red,C.yellow,C.green,C.blue,C.orange][i%5],side:THREE.DoubleSide}));m.userData={x:(rnd()-.5)*6,z:(rnd()-.5)*2,v:.8+rnd(),ph:rnd()*6,d:rnd()};g.add(m);conf.push(m)}
+ return (lt,L)=>{ring.visible=true;ring.scale.setScalar(Math.max(.01,eout(seg(lt,0,.8))));pop(mid,seg(lt,.6,.4));
+  parts.forEach((m,i)=>{const a=Math.PI/2-(lt*.9+i/18)*Math.PI*2;m.position.set(Math.cos(a)*R,cy+Math.sin(a)*R,.06);m.visible=lt>.5});
+  nodes.forEach((b,i)=>{const t0=L[i+1];const p=seg(lt,i===0?.3:.5+i*.2,.5);pop(b,p);pop(b.userData.l,seg(lt,t0-.3,.4));const act=lt>t0&&lt<(L[i+2]??1e9);b.scale.multiplyScalar(act?1.25:1);b.material.emissiveIntensity=act?.5+.3*Math.sin(lt*6):.1});
+  const bs=lt>L[4]-.2;beam.visible=bs;piv.visible=bs;beam.scale.setScalar(bs?Math.max(.01,back(seg(lt,L[4]-.2,.6))):.01);goals.forEach((k,i)=>{pop(k,bs?seg(lt,L[4]+i*.5,.4):0);pop(k.userData.l,bs?seg(lt,L[4]+i*.5+.2,.4):0)});
+  const lv=eout(seg(lt,L[5],1.2));beam.rotation.z=bs?lerp(Math.sin(lt*2.5)*.18,0,lv):0;pop(fin,seg(lt,L[5]+1,.5));
+  conf.forEach(m=>{const u=m.userData,tt=lt-L[5]-1-u.d;m.visible=tt>0;if(tt>0){m.position.set(u.x+Math.sin(tt*2+u.ph)*.3,7-((tt*u.v)%7),u.z);m.rotation.set(tt*3+u.ph,tt*2,0)}});
+  return {pos:V(Math.sin(lt*.2)*1.0,3.6,9.8),look:V(0,3.2,0)}}});
