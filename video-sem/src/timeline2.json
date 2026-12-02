@@ -1,0 +1,1452 @@
+{
+ "duration": 937.203,
+ "scenes": [
+  {
+   "key": "intro",
+   "title": "PENDAHULUAN",
+   "start": 0.0,
+   "lines": [
+    {
+     "cap": "Satu proyek. Lima pertanyaan. Satu benang merah.",
+     "start": 0.25,
+     "end": 3.768
+    },
+    {
+     "cap": "Proyek Gedung Perkantoran Terpadu Arunika",
+     "start": 3.888,
+     "end": 6.82
+    },
+    {
+     "cap": "Beton terpasang 91 ± 26 m³/hari (60 hari)",
+     "start": 6.94,
+     "end": 14.857
+    },
+    {
+     "cap": "Kendala: pasokan, alat & tukang, cuaca, stok, crane, bekisting",
+     "start": 14.977,
+     "end": 21.797
+    },
+    {
+     "cap": "Masalah: keputusan berbasis pengalaman & parsial",
+     "start": 21.917,
+     "end": 26.999
+    },
+    {
+     "cap": "Diagnosis → Keputusan → Integrasi",
+     "start": 27.119,
+     "end": 32.324
+    }
+   ],
+   "end": 32.844
+  },
+  {
+   "key": "map",
+   "title": "PETA PERJALANAN",
+   "start": 32.844,
+   "lines": [
+    {
+     "cap": "Stasiun 1 · Apa yang memengaruhi produksi? → Statistik, SPC, regresi",
+     "start": 33.094,
+     "end": 38.995
+    },
+    {
+     "cap": "Stasiun 2 · Faktor apa yang paling menentukan? → PLS-SEM",
+     "start": 39.115,
+     "end": 43.427
+    },
+    {
+     "cap": "Stasiun 3 · Kapan & berapa material dipesan? → EOQ, ROP, Monte Carlo",
+     "start": 43.547,
+     "end": 49.079
+    },
+    {
+     "cap": "Stasiun 4 · Komposisi produksi & pembatasnya? → LP & IP",
+     "start": 49.199,
+     "end": 54.027
+    },
+    {
+     "cap": "Stasiun 5 · Vendor beton mana? → AHP–TOPSIS",
+     "start": 54.147,
+     "end": 59.165
+    },
+    {
+     "cap": "Jawaban tiap stasiun = bekal stasiun berikutnya",
+     "start": 59.285,
+     "end": 63.407
+    }
+   ],
+   "end": 63.927
+  },
+  {
+   "key": "desc",
+   "title": "1A · STATISTIK DESKRIPTIF",
+   "start": 63.927,
+   "lines": [
+    {
+     "cap": "60 hari pengamatan · 5 variabel operasional",
+     "start": 64.177,
+     "end": 69.027
+    },
+    {
+     "cap": "Truk & kesiapan operasi: cenderung stabil",
+     "start": 69.147,
+     "end": 72.33
+    },
+    {
+     "cap": "Beton & waktu tunggu: variasi besar",
+     "start": 72.45,
+     "end": 75.653
+    },
+    {
+     "cap": "Hujan maks 78 mm, median cuma 4 mm",
+     "start": 75.773,
+     "end": 81.618
+    }
+   ],
+   "end": 82.138
+  },
+  {
+   "key": "board",
+   "title": "1A · TABEL DESKRIPTIF",
+   "start": 82.138,
+   "lines": [
+    {
+     "cap": "Truk mixer: rata-rata 4,57 unit · SD 1,11",
+     "start": 82.388,
+     "end": 88.174,
+     "row": "Truk mixer | 4,57 | 4 | 3–7 | 1,11"
+    },
+    {
+     "cap": "Beton: rata-rata 91,42 m³ · SD 26,33",
+     "start": 88.294,
+     "end": 94.445,
+     "row": "Beton (m³) | 91,42 | 84,5 | 43–157 | 26,33"
+    },
+    {
+     "cap": "Waktu tunggu: 34,95 menit · SD 15,27",
+     "start": 94.565,
+     "end": 99.315,
+     "row": "Tunggu (mnt) | 34,95 | 32,5 | 13–95 | 15,27"
+    },
+    {
+     "cap": "Kesiapan: 93,33% · SD 5,27",
+     "start": 99.435,
+     "end": 104.983,
+     "row": "Kesiapan (%) | 93,33 | 94 | 58–98 | 5,27"
+    },
+    {
+     "cap": "Hujan: rata-rata 7,35 mm · median 4 mm",
+     "start": 105.103,
+     "end": 110.844,
+     "row": "Hujan (mm) | 7,35 | 4 | 0–78 | 12,21"
+    }
+   ],
+   "header": "Variabel | Mean | Median | Min–Maks | SD",
+   "end": 111.364
+  },
+  {
+   "key": "corr",
+   "title": "1A · KORELASI & KLASTER",
+   "start": 111.364,
+   "lines": [
+    {
+     "cap": "Truk ↔ Beton: r 0,618 · p < 0,001",
+     "start": 111.614,
+     "end": 117.98
+    },
+    {
+     "cap": "Hujan ↔ Beton: r −0,366 · p 0,004",
+     "start": 118.1,
+     "end": 123.641
+    },
+    {
+     "cap": "Tunggu r −0,201 · Kesiapan r 0,25 → p > 0,05",
+     "start": 123.761,
+     "end": 129.616
+    },
+    {
+     "cap": "K-Means k = 2 (SSE 224,73) · k = 3 ada klaster tunggal",
+     "start": 129.736,
+     "end": 135.505
+    },
+    {
+     "cap": "Klaster: 34 hari vs 26 hari",
+     "start": 135.625,
+     "end": 140.905
+    },
+    {
+     "cap": "Kelompok produktif: truk banyak · tunggu singkat · hujan rendah",
+     "start": 141.025,
+     "end": 145.933
+    }
+   ],
+   "end": 146.453
+  },
+  {
+   "key": "spc",
+   "title": "1B · STATISTICAL PROCESS CONTROL",
+   "start": 146.453,
+   "lines": [
+    {
+     "cap": "12 subgrup × 5 hari · baseline SG 1–10 · monitoring SG 11–12",
+     "start": 146.703,
+     "end": 154.642
+    },
+    {
+     "cap": "Waktu tunggu SG 3: R 73 > UCL 72,33 menit",
+     "start": 154.762,
+     "end": 161.615
+    },
+    {
+     "cap": "Kesiapan SG 7: X̄ 85,40% < LCL 87,77% · R 38 > UCL 19,67",
+     "start": 161.735,
+     "end": 168.677
+    },
+    {
+     "cap": "Curah hujan SG 10: R 78 > UCL 53,93 mm",
+     "start": 168.797,
+     "end": 173.846
+    },
+    {
+     "cap": "3 dari 4 penyimpangan di R-chart = variasi dalam subgrup",
+     "start": 173.966,
+     "end": 179.526
+    },
+    {
+     "cap": "Titik ekstrem = hari beton anjlok · monitoring dalam batas",
+     "start": 179.646,
+     "end": 185.079
+    }
+   ],
+   "end": 185.599
+  },
+  {
+   "key": "board",
+   "title": "1B · ARTI PENYIMPANGAN",
+   "start": 185.599,
+   "lines": [
+    {
+     "cap": "Waktu tunggu SG 3 → jadwal kirim beton nggak sinkron",
+     "start": 185.849,
+     "end": 189.355,
+     "row": "Waktu tunggu | R-chart SG 3 | jadwal kirim tak sinkron"
+    },
+    {
+     "cap": "Kesiapan SG 7 → gangguan alat / tenaga kerja",
+     "start": 189.475,
+     "end": 193.381,
+     "row": "Kesiapan | X̄ & R SG 7 | gangguan alat/tenaga"
+    },
+    {
+     "cap": "Hujan SG 10 → cuaca ekstrem menghambat ngecor",
+     "start": 193.501,
+     "end": 196.984,
+     "row": "Curah hujan | R-chart SG 10 | cuaca ekstrem"
+    },
+    {
+     "cap": "Truk & beton terpasang: dalam batas",
+     "start": 197.104,
+     "end": 199.884,
+     "row": "Truk & beton | — | dalam batas"
+    }
+   ],
+   "header": "Variabel | Chart | Arti",
+   "end": 200.404
+  },
+  {
+   "key": "reg",
+   "title": "1C · REGRESI LINEAR BERGANDA",
+   "start": 200.404,
+   "lines": [
+    {
+     "cap": "Seberapa besar pengaruhnya?",
+     "start": 200.654,
+     "end": 205.218
+    },
+    {
+     "cap": "+1 truk → beton +14,53 m³",
+     "start": 205.338,
+     "end": 208.908
+    },
+    {
+     "cap": "+1% kesiapan → beton +1,91 m³",
+     "start": 209.028,
+     "end": 213.018
+    },
+    {
+     "cap": "+1 menit tunggu −0,46 m³ · +1 mm hujan −0,65 m³",
+     "start": 213.138,
+     "end": 219.417
+    },
+    {
+     "cap": "Semua p < 0,05 · truk paling kuat (β 0,613)",
+     "start": 219.537,
+     "end": 223.605
+    }
+   ],
+   "end": 224.125
+  },
+  {
+   "key": "board",
+   "title": "1C · MODEL & DIAGNOSTIK",
+   "start": 224.125,
+   "lines": [
+    {
+     "cap": "Ŷ = −132,03 + 14,53X₁ − 0,46X₂ + 1,91X₃ − 0,65X₄",
+     "start": 224.375,
+     "end": 227.888,
+     "row": "Model | Ŷ = −132,03 + 14,53X₁ − 0,46X₂ + 1,91X₃ − 0,65X₄"
+    },
+    {
+     "cap": "R² 63,96% · Adjusted R² 61,34%",
+     "start": 228.008,
+     "end": 232.564,
+     "row": "R² / Adj R² | 63,96% / 61,34%"
+    },
+    {
+     "cap": "F 24,402 · p 1,20 × 10⁻¹¹ → model signifikan",
+     "start": 232.684,
+     "end": 237.424,
+     "row": "Uji F | 24,402 · p 1,2×10⁻¹¹"
+    },
+    {
+     "cap": "36,04% variasi belum terjelaskan",
+     "start": 237.544,
+     "end": 241.071,
+     "row": "Sisa | 36,04% belum terjelaskan"
+    },
+    {
+     "cap": "Residual tidak normal · sebab-akibat belum terbukti",
+     "start": 241.191,
+     "end": 245.012,
+     "row": "Catatan | residual tak normal, bukan kausal"
+    }
+   ],
+   "header": "Item | Nilai",
+   "end": 245.532
+  },
+  {
+   "key": "manova",
+   "title": "1D · ANALISIS MULTIVARIAT (MANOVA)",
+   "start": 245.532,
+   "lines": [
+    {
+     "cap": "3 kelompok hujan: A tanpa (25) · B ringan (28) · C deras (7)",
+     "start": 245.782,
+     "end": 254.131
+    },
+    {
+     "cap": "H₀: vektor rata-rata kinerja ketiga kelompok sama",
+     "start": 254.251,
+     "end": 259.87
+    },
+    {
+     "cap": "Wilks' Lambda 0,7196 · p 0,0194 → H₀ ditolak",
+     "start": 259.99,
+     "end": 266.307
+    },
+    {
+     "cap": "Hujan deras: beton 70,71 m³ (−27,31%) · tunggu 40 menit (+11,61%)",
+     "start": 266.427,
+     "end": 271.911
+    },
+    {
+     "cap": "Padahal kesiapan 96%!",
+     "start": 272.031,
+     "end": 277.209
+    }
+   ],
+   "end": 277.729
+  },
+  {
+   "key": "board",
+   "title": "1D · UJI MANOVA & LANJUTAN",
+   "start": 277.729,
+   "lines": [
+    {
+     "cap": "Wilks' Lambda 0,7196 · p 0,0194",
+     "start": 277.979,
+     "end": 280.933,
+     "row": "Wilks' Lambda | 0,7196 | 0,0194 | signifikan"
+    },
+    {
+     "cap": "Pillai's Trace 0,2921 · p 0,0226",
+     "start": 281.053,
+     "end": 283.535,
+     "row": "Pillai's Trace | 0,2921 | 0,0226 | signifikan"
+    },
+    {
+     "cap": "Hotelling-Lawley 0,3734 · p 0,0186",
+     "start": 283.655,
+     "end": 286.454,
+     "row": "Hotelling-Lawley | 0,3734 | 0,0186 | signifikan"
+    },
+    {
+     "cap": "Roy's Largest Root 0,3232 · p 0,0035",
+     "start": 286.574,
+     "end": 289.068,
+     "row": "Roy's Largest Root | 0,3232 | 0,0035 | signifikan"
+    },
+    {
+     "cap": "ANOVA lanjutan: semua p > 0,0125 → tidak signifikan per variabel",
+     "start": 289.188,
+     "end": 296.68,
+     "row": "ANOVA per variabel | — | > 0,0125 | tidak signifikan"
+    }
+   ],
+   "header": "Statistik | Nilai | p | Keputusan",
+   "end": 297.2
+  },
+  {
+   "key": "fc",
+   "title": "1E · PERAMALAN",
+   "start": 297.2,
+   "lines": [
+    {
+     "cap": "6 metode diadu · evaluasi hari 11–60",
+     "start": 297.45,
+     "end": 303.801
+    },
+    {
+     "cap": "Juara: MA(7) · MAD 20,82 · MSE 648,48 · MAPE 25,54%",
+     "start": 303.921,
+     "end": 309.338
+    },
+    {
+     "cap": "F₆₁ = (73+80+109+85+123+123+157)/7 = 107,14",
+     "start": 309.458,
+     "end": 315.644
+    },
+    {
+     "cap": "Tracking signal 7,46 → ramalan cenderung terlalu rendah",
+     "start": 315.764,
+     "end": 322.375
+    }
+   ],
+   "end": 322.895
+  },
+  {
+   "key": "board",
+   "title": "1E · PERBANDINGAN GALAT",
+   "start": 322.895,
+   "lines": [
+    {
+     "cap": "Naive: MAPE 36,31%",
+     "start": 323.145,
+     "end": 325.999,
+     "row": "Naive | 29,38 | 1187,9 | 36,31"
+    },
+    {
+     "cap": "MA(3): MAPE 28,19% · MA(5): 27,51%",
+     "start": 326.119,
+     "end": 328.739,
+     "row": "MA(3) / MA(5) | 22,53 / 22,34 | 809,7 / 723,46 | 28,19 / 27,51"
+    },
+    {
+     "cap": "SES α 0,14: 26,66% · Trend: 25,77%",
+     "start": 328.859,
+     "end": 332.434,
+     "row": "SES / Trend | 21,47 / 23,12 | 670,28 / 808,63 | 26,66 / 25,77"
+    },
+    {
+     "cap": "MA(7): MAPE 25,54% ← terendah",
+     "start": 332.554,
+     "end": 335.315,
+     "row": "MA(7) ★ | 20,82 | 648,48 | 25,54"
+    }
+   ],
+   "header": "Metode | MAD | MSE | MAPE %",
+   "end": 335.835
+  },
+  {
+   "key": "board",
+   "title": "1E · KESIMPULAN STASIUN 1",
+   "start": 335.835,
+   "lines": [
+    {
+     "cap": "Truk paling kuat, tapi SPC temukan hambatan operasional",
+     "start": 336.085,
+     "end": 342.793,
+     "row": "1 | Tambah truk + jadwal kedatangan"
+    },
+    {
+     "cap": "Kesiapan 96% belum jamin produksi saat hujan",
+     "start": 342.913,
+     "end": 348.62,
+     "row": "2 | Jadwal ikut prakiraan cuaca"
+    },
+    {
+     "cap": "Target 107,14 m³/hari: 5 truk · kesiapan 96% · tunggu 35 mnt · tanpa hujan",
+     "start": 348.74,
+     "end": 355.423,
+     "row": "3 | Target 107,14 m³/hari"
+    }
+   ],
+   "header": "No | Implikasi",
+   "end": 355.943
+  },
+  {
+   "key": "link1",
+   "title": "BENANG MERAH",
+   "start": 355.943,
+   "lines": [
+    {
+     "cap": "Stasiun 1 beres: truk, hujan, kesiapan ngaruh",
+     "start": 356.193,
+     "end": 360.332
+    },
+    {
+     "cap": "Tapi kesiapan & koordinasi nggak bisa diukur langsung",
+     "start": 360.452,
+     "end": 364.292
+    },
+    {
+     "cap": "→ Stasiun 2: SEM",
+     "start": 364.412,
+     "end": 366.87
+    }
+   ],
+   "end": 367.39
+  },
+  {
+   "key": "suspects",
+   "title": "2 · PLS-SEM · MODEL",
+   "start": 367.39,
+   "lines": [
+    {
+     "cap": "Pertanyaan: faktor mana yang menentukan kinerja pengecoran?",
+     "start": 367.64,
+     "end": 371.366
+    },
+    {
+     "cap": "KS · Keandalan pasokan beton",
+     "start": 371.486,
+     "end": 373.798
+    },
+    {
+     "cap": "KO · Kesiapan operasi",
+     "start": 373.918,
+     "end": 375.891
+    },
+    {
+     "cap": "KP · Koordinasi pelaksanaan",
+     "start": 376.011,
+     "end": 378.308
+    },
+    {
+     "cap": "PL · Praktik pengelolaan lingkungan",
+     "start": 378.428,
+     "end": 380.463
+    },
+    {
+     "cap": "→ KJ · Kinerja pengecoran (hasil)",
+     "start": 380.583,
+     "end": 384.122
+    }
+   ],
+   "end": 384.642
+  },
+  {
+   "key": "latent",
+   "title": "2 · KONSTRUK LATEN",
+   "start": 384.642,
+   "lines": [
+    {
+     "cap": "Masalah: faktor-faktor ini nggak kelihatan",
+     "start": 384.892,
+     "end": 387.736
+    },
+    {
+     "cap": "\"Kesiapan\" nggak punya satuan",
+     "start": 387.856,
+     "end": 389.855
+    },
+    {
+     "cap": "Namanya: KONSTRUK LATEN",
+     "start": 389.975,
+     "end": 393.355
+    },
+    {
+     "cap": "Diukur lewat 3 pertanyaan per konstruk",
+     "start": 393.475,
+     "end": 396.365
+    },
+    {
+     "cap": "60 responden × 15 pertanyaan · skala 1–5 · tanpa jawaban kosong",
+     "start": 396.485,
+     "end": 400.968
+    },
+    {
+     "cap": "Reflektif: panah konstruk → pertanyaan",
+     "start": 401.088,
+     "end": 404.638
+    }
+   ],
+   "end": 405.158
+  },
+  {
+   "key": "why",
+   "title": "2 · KENAPA PLS-SEM?",
+   "start": 405.158,
+   "lines": [
+    {
+     "cap": "Alatnya: SEM",
+     "start": 405.408,
+     "end": 406.814
+    },
+    {
+     "cap": "Ukur konstruk + hubungan antarkonstruk sekaligus",
+     "start": 406.934,
+     "end": 410.08
+    },
+    {
+     "cap": "Kenapa PLS-SEM, bukan CB-SEM?",
+     "start": 410.2,
+     "end": 412.072
+    },
+    {
+     "cap": "60 responden untuk ±35 parameter",
+     "start": 412.192,
+     "end": 416.042
+    },
+    {
+     "cap": "Acuan lazim: 5–10 pengamatan per parameter",
+     "start": 416.162,
+     "end": 420.868
+    },
+    {
+     "cap": "Kenormalan ditolak di 15 indikator",
+     "start": 420.988,
+     "end": 424.536
+    },
+    {
+     "cap": "SmartPLS 4.1.2.1 hitung · Python cek silang",
+     "start": 424.656,
+     "end": 428.391
+    }
+   ],
+   "end": 428.911
+  },
+  {
+   "key": "algo",
+   "title": "2 · ALGORITMA PLS",
+   "start": 428.911,
+   "lines": [
+    {
+     "cap": "Proses berulang",
+     "start": 429.161,
+     "end": 430.843
+    },
+    {
+     "cap": "① 3 jawaban → 1 skor berbobot",
+     "start": 430.963,
+     "end": 434.567
+    },
+    {
+     "cap": "② Skor dihubungkan lewat regresi",
+     "start": 434.687,
+     "end": 437.43
+    },
+    {
+     "cap": "③ Bobot diperbaiki → ulang",
+     "start": 437.55,
+     "end": 440.342
+    },
+    {
+     "cap": "Konvergen di putaran 11 (perubahan < 10⁻⁷)",
+     "start": 440.462,
+     "end": 445.604
+    }
+   ],
+   "end": 446.124
+  },
+  {
+   "key": "measure",
+   "title": "2 · CEK ALAT UKUR",
+   "start": 446.124,
+   "lines": [
+    {
+     "cap": "Cek alat ukur dulu: 15 muatan · 5 AVE · 10 pasangan HTMT",
+     "start": 446.374,
+     "end": 449.12
+    },
+    {
+     "cap": "Muatan terlemah 0,709 (≥ 0,70)",
+     "start": 449.24,
+     "end": 452.7
+    },
+    {
+     "cap": "AVE terendah 0,622 (≥ 0,50)",
+     "start": 452.82,
+     "end": 456.176
+    },
+    {
+     "cap": "ρC terendah 0,831 (≥ 0,70)",
+     "start": 456.296,
+     "end": 460.333
+    },
+    {
+     "cap": "HTMT tertinggi 0,822 (< 0,90) · VIF maks 2,250",
+     "start": 460.453,
+     "end": 465.645
+    },
+    {
+     "cap": "Cronbach α KS 0,698 — tipis di bawah 0,70",
+     "start": 465.765,
+     "end": 470.454
+    },
+    {
+     "cap": "ρA 0,719 & ρC 0,831 lolos → tetap dipakai",
+     "start": 470.574,
+     "end": 474.06
+    }
+   ],
+   "end": 474.58
+  },
+  {
+   "key": "boot",
+   "title": "2 · BOOTSTRAPPING",
+   "start": 474.58,
+   "lines": [
+    {
+     "cap": "Bootstrapping",
+     "start": 474.83,
+     "end": 476.383
+    },
+    {
+     "cap": "5000 subsampel · dua sisi · α 0,05",
+     "start": 476.503,
+     "end": 479.562
+    },
+    {
+     "cap": "Hasil: nilai p tiap jalur",
+     "start": 479.682,
+     "end": 481.779
+    },
+    {
+     "cap": "p < 0,05 → nyata",
+     "start": 481.899,
+     "end": 484.748
+    },
+    {
+     "cap": "Ingat: 11 = putaran · 5000 = pengacakan",
+     "start": 484.868,
+     "end": 489.475
+    }
+   ],
+   "end": 489.995
+  },
+  {
+   "key": "reveal",
+   "title": "2 · HASIL SEM",
+   "start": 489.995,
+   "lines": [
+    {
+     "cap": "Siapa yang berpengaruh?",
+     "start": 490.245,
+     "end": 492.483
+    },
+    {
+     "cap": "Pasokan: γ 0,176 · p 0,158 ✗",
+     "start": 492.603,
+     "end": 496.642
+    },
+    {
+     "cap": "Lingkungan: γ 0,181 · p 0,075 ✗",
+     "start": 496.762,
+     "end": 500.72
+    },
+    {
+     "cap": "Kesiapan: γ 0,321 · p 0,005 ✓",
+     "start": 500.84,
+     "end": 506.892
+    },
+    {
+     "cap": "Koordinasi: γ 0,308 · p 0,041 ✓",
+     "start": 507.012,
+     "end": 512.982
+    }
+   ],
+   "end": 513.502
+  },
+  {
+   "key": "r2",
+   "title": "2 · R² & f²",
+   "start": 513.502,
+   "lines": [
+    {
+     "cap": "R² 0,539 → 54% terjelaskan (terkoreksi 0,505)",
+     "start": 513.752,
+     "end": 517.433
+    },
+    {
+     "cap": "46% sisanya dari hal lain",
+     "start": 517.553,
+     "end": 520.444
+    },
+    {
+     "cap": "f² 0,045–0,138: semua kecil",
+     "start": 520.564,
+     "end": 524.371
+    }
+   ],
+   "end": 524.891
+  },
+  {
+   "key": "twist",
+   "title": "2 · PLOT TWIST",
+   "start": 524.891,
+   "lines": [
+    {
+     "cap": "PLOT TWIST!",
+     "start": 525.141,
+     "end": 526.952
+    },
+    {
+     "cap": "Pasokan sendirian: p 0,00035 · R² 0,199",
+     "start": 527.072,
+     "end": 529.743
+    },
+    {
+     "cap": "Koordinasi masuk → pasokan p 0,158",
+     "start": 529.863,
+     "end": 532.641
+    },
+    {
+     "cap": "r 0,561 · VIF 1,513 → bukan kolinearitas",
+     "start": 532.761,
+     "end": 538.733
+    },
+    {
+     "cap": "Pasokan lancar = buah koordinasi bagus",
+     "start": 538.853,
+     "end": 542.05
+    },
+    {
+     "cap": "Mediasi dua arah: R² sama persis 0,5344",
+     "start": 542.17,
+     "end": 547.346
+    },
+    {
+     "cap": "Benahi koordinasi → pasokan ikut beres",
+     "start": 547.466,
+     "end": 550.727
+    }
+   ],
+   "end": 551.247
+  },
+  {
+   "key": "limits",
+   "title": "2 · KETERBATASAN",
+   "start": 551.247,
+   "lines": [
+    {
+     "cap": "Keterbatasan SEM",
+     "start": 551.497,
+     "end": 552.586
+    },
+    {
+     "cap": "SRMR 0,092 > 0,08 · NFI 0,713 → diterima, belum bagus",
+     "start": 552.706,
+     "end": 556.53
+    },
+    {
+     "cap": "Koordinasi lemah: selang −0,013 s/d 0,576",
+     "start": 556.65,
+     "end": 560.459
+    },
+    {
+     "cap": "Data satu waktu → keterkaitan, bukan sebab-akibat",
+     "start": 560.579,
+     "end": 564.702
+    }
+   ],
+   "end": 565.222
+  },
+  {
+   "key": "link2",
+   "title": "BENANG MERAH",
+   "start": 565.222,
+   "lines": [
+    {
+     "cap": "Stasiun 2 beres: kesiapan & koordinasi = kunci",
+     "start": 565.472,
+     "end": 569.504
+    },
+    {
+     "cap": "Siap = material ada saat dibutuhkan",
+     "start": 569.624,
+     "end": 573.068
+    },
+    {
+     "cap": "→ Stasiun 3: Inventori",
+     "start": 573.188,
+     "end": 575.537
+    }
+   ],
+   "end": 576.057
+  },
+  {
+   "key": "eoq",
+   "title": "3 · EOQ & ROP",
+   "start": 576.057,
+   "lines": [
+    {
+     "cap": "3 material: ReadyMix · Rebar HRB400 · Formwork Plywood",
+     "start": 576.307,
+     "end": 580.743
+    },
+    {
+     "cap": "EOQ = √(2·D·Co / Ch) → biaya pesan = biaya simpan",
+     "start": 580.863,
+     "end": 585.616
+    },
+    {
+     "cap": "ROP = d × LT → kapan pesan",
+     "start": 585.736,
+     "end": 590.332
+    },
+    {
+     "cap": "Kondisi dasar: SS = 0 → belum lindungi variasi",
+     "start": 590.452,
+     "end": 594.489
+    }
+   ],
+   "end": 595.009
+  },
+  {
+   "key": "board",
+   "title": "3 · PERHITUNGAN DETERMINISTIK",
+   "start": 595.009,
+   "lines": [
+    {
+     "cap": "Asumsi: 300 hari kerja · penyesuaian demand 13% (z = 3)",
+     "start": 595.259,
+     "end": 600.88,
+     "row": "Asumsi | 300 hari · +13% | — | — | —"
+    },
+    {
+     "cap": "ReadyMix: D 13.560 m³ · LT 2 hari · EOQ 762,33 · ROP 90,40",
+     "start": 601.0,
+     "end": 607.395,
+     "row": "ReadyMix (m³) | 13.560 | 2 | 762,33 | 90,40"
+    },
+    {
+     "cap": "Rebar: D 960,5 t · LT 5 hari · EOQ 90,74 · ROP 16,01",
+     "start": 607.515,
+     "end": 613.285,
+     "row": "Rebar (ton) | 960,5 | 5 | 90,74 | 16,01"
+    },
+    {
+     "cap": "Plywood: D 1.695 lbr · LT 3 hari · EOQ 168,08 · ROP 16,95",
+     "start": 613.405,
+     "end": 618.542,
+     "row": "Plywood (lbr) | 1.695 | 3 | 168,08 | 16,95"
+    }
+   ],
+   "header": "Material | D/tahun | LT | EOQ | ROP",
+   "end": 619.062
+  },
+  {
+   "key": "mc",
+   "title": "3 · SIMULASI MONTE CARLO",
+   "start": 619.062,
+   "lines": [
+    {
+     "cap": "10.000 iterasi per material · DLT = d × LT",
+     "start": 619.312,
+     "end": 624.212
+    },
+    {
+     "cap": "Demand: triangular 80–100–120% · LT: uniform LT±1",
+     "start": 624.332,
+     "end": 630.545
+    },
+    {
+     "cap": "SSα = Pα(DLT) − mean DLT · ROPα = mean + SS",
+     "start": 630.665,
+     "end": 636.826
+    },
+    {
+     "cap": "P95: SS Rebar 4,89 t · SS Plywood 7,67 lbr",
+     "start": 636.946,
+     "end": 644.806
+    }
+   ],
+   "end": 645.326
+  },
+  {
+   "key": "board",
+   "title": "3 · HASIL MONTE CARLO",
+   "start": 645.326,
+   "lines": [
+    {
+     "cap": "ReadyMix*: mean DLT 90,08 · ROP95 147,41 · SS95 57,34",
+     "start": 645.576,
+     "end": 653.246,
+     "row": "ReadyMix* | 90,08 | 141,36 | 147,41 | 155,56"
+    },
+    {
+     "cap": "Rebar: mean 16,02 · ROP95 20,90 · SS95 4,89",
+     "start": 653.366,
+     "end": 657.246,
+     "row": "Rebar | 16,02 | 20,04 | 20,90 | 22,09"
+    },
+    {
+     "cap": "Plywood: mean 16,98 · ROP95 24,65 · SS95 7,67",
+     "start": 657.366,
+     "end": 661.104,
+     "row": "Plywood | 16,98 | 23,67 | 24,65 | 25,97"
+    },
+    {
+     "cap": "Makin tinggi CSL → makin besar SS & ROP",
+     "start": 661.224,
+     "end": 664.664,
+     "row": "Pola | — | naik | naik | naik"
+    }
+   ],
+   "header": "Material | Mean DLT | ROP90 | ROP95 | ROP99",
+   "end": 665.184
+  },
+  {
+   "key": "csl",
+   "title": "3 · KEBIJAKAN CSL 95%",
+   "start": 665.184,
+   "lines": [
+    {
+     "cap": "Deterministik: TRC Rp29,139 jt · risiko 50,32%",
+     "start": 665.434,
+     "end": 670.445
+    },
+    {
+     "cap": "CSL 95%: TRC Rp30,626 jt · risiko 5%",
+     "start": 670.565,
+     "end": 675.314
+    },
+    {
+     "cap": "Biaya cuma +5,10% (+Rp1,49 juta/tahun)",
+     "start": 675.434,
+     "end": 679.931
+    },
+    {
+     "cap": "ReadyMix: Just-in-Time · reservasi batching plant",
+     "start": 680.051,
+     "end": 687.189
+    }
+   ],
+   "end": 687.709
+  },
+  {
+   "key": "board",
+   "title": "3 · PEMILIHAN KEBIJAKAN",
+   "start": 687.709,
+   "lines": [
+    {
+     "cap": "Deterministik: Rp29,139 jt · 50,32% → tidak layak",
+     "start": 687.959,
+     "end": 691.137,
+     "row": "Deterministik | 29,139 | 50,32% | tidak"
+    },
+    {
+     "cap": "P90: Rp30,386 jt · 10% → tidak layak",
+     "start": 691.257,
+     "end": 695.208,
+     "row": "P90 | 30,386 | 10,00% | tidak"
+    },
+    {
+     "cap": "P95: Rp30,626 jt · 5% → TERPILIH",
+     "start": 695.328,
+     "end": 700.531,
+     "row": "P95 ★ | 30,626 | 5,00% | YA"
+    },
+    {
+     "cap": "P99: Rp30,954 jt · 1% → layak tapi lebih mahal",
+     "start": 700.651,
+     "end": 703.651,
+     "row": "P99 | 30,954 | 1,00% | ya"
+    }
+   ],
+   "header": "Kebijakan | TRC (jt/th) | Risiko | Layak",
+   "end": 704.171
+  },
+  {
+   "key": "link3",
+   "title": "BENANG MERAH",
+   "start": 704.171,
+   "lines": [
+    {
+     "cap": "Stasiun 3 beres: material aman",
+     "start": 704.421,
+     "end": 707.035
+    },
+    {
+     "cap": "Tukang, crane, bekisting terbatas & diperebutkan",
+     "start": 707.155,
+     "end": 712.855
+    },
+    {
+     "cap": "→ Stasiun 4: Optimasi",
+     "start": 712.975,
+     "end": 715.316
+    }
+   ],
+   "end": 715.836
+  },
+  {
+   "key": "lp1",
+   "title": "4 · LINEAR & INTEGER PROGRAMMING",
+   "start": 715.836,
+   "lines": [
+    {
+     "cap": "Untung: slab Rp2,0 jt · balok Rp2,6 jt · kolom Rp3,0 jt",
+     "start": 716.086,
+     "end": 721.314
+    },
+    {
+     "cap": "Kapasitas: tukang 2.000 j · crane 600 j · bekisting 240 set",
+     "start": 721.434,
+     "end": 727.865
+    },
+    {
+     "cap": "Syarat: balok ≥ 60% kolom · semua ≥ 1 unit",
+     "start": 727.985,
+     "end": 733.609
+    },
+    {
+     "cap": "LP → IP: elemen nggak bisa pecahan",
+     "start": 733.729,
+     "end": 738.674
+    }
+   ],
+   "end": 739.194
+  },
+  {
+   "key": "board",
+   "title": "4 · FORMULASI MODEL",
+   "start": 739.194,
+   "lines": [
+    {
+     "cap": "Maks Z = 2.000.000x₁ + 2.600.000x₂ + 3.000.000x₃",
+     "start": 739.444,
+     "end": 742.193,
+     "row": "Tujuan | Maks Z = 2,0x₁ + 2,6x₂ + 3,0x₃ (juta)"
+    },
+    {
+     "cap": "Tukang: 6x₁ + 8x₂ + 10x₃ ≤ 2.000",
+     "start": 742.313,
+     "end": 745.907,
+     "row": "Tenaga kerja | 6x₁ + 8x₂ + 10x₃ ≤ 2.000"
+    },
+    {
+     "cap": "Crane: 1,5x₁ + 2x₂ + 2,5x₃ ≤ 600",
+     "start": 746.027,
+     "end": 746.98,
+     "row": "Crane | 1,5x₁ + 2x₂ + 2,5x₃ ≤ 600"
+    },
+    {
+     "cap": "Bekisting: x₁ + x₂ + 1,2x₃ ≤ 240",
+     "start": 747.1,
+     "end": 750.349,
+     "row": "Bekisting | x₁ + x₂ + 1,2x₃ ≤ 240"
+    },
+    {
+     "cap": "Rasio: x₂ − 0,6x₃ ≥ 0 · x ≥ 1, bulat",
+     "start": 750.469,
+     "end": 755.898,
+     "row": "Rasio & integer | x₂ − 0,6x₃ ≥ 0 · x ≥ 1, bulat"
+    }
+   ],
+   "header": "Bagian | Bentuk matematis",
+   "end": 756.418
+  },
+  {
+   "key": "lp2",
+   "title": "4 · SOLUSI OPTIMAL",
+   "start": 756.418,
+   "lines": [
+    {
+     "cap": "x₁ = 1 slab · x₂ = 233 balok · x₃ = 5 kolom",
+     "start": 756.668,
+     "end": 761.955
+    },
+    {
+     "cap": "Z = Rp622,8 juta / periode",
+     "start": 762.075,
+     "end": 766.819
+    },
+    {
+     "cap": "Tukang 1.920/2.000 (96%) · Crane 480/600 (80%)",
+     "start": 766.939,
+     "end": 772.423
+    },
+    {
+     "cap": "Bekisting 240/240 = 100% → BOTTLENECK",
+     "start": 772.543,
+     "end": 778.977
+    },
+    {
+     "cap": "→ Plywood bekisting wajib diutamakan (link ke inventori)",
+     "start": 779.097,
+     "end": 784.775
+    }
+   ],
+   "end": 785.295
+  },
+  {
+   "key": "board",
+   "title": "4 · ANALISIS SLACK & REKOMENDASI",
+   "start": 785.295,
+   "lines": [
+    {
+     "cap": "Tukang slack 80 jam → jaga cadangan ±5%",
+     "start": 785.545,
+     "end": 791.757,
+     "row": "Tenaga kerja | 80 jam | jaga cadangan ±5%"
+    },
+    {
+     "cap": "Crane slack 120 jam → jangan tambah crane",
+     "start": 791.877,
+     "end": 797.277,
+     "row": "Crane | 120 jam | pakai sisa / kurangi sewa"
+    },
+    {
+     "cap": "Bekisting slack 0 → +1 set ≈ +Rp2,6 juta",
+     "start": 797.397,
+     "end": 804.861,
+     "row": "Bekisting | 0 set | tambah/percepat ±10 set"
+    },
+    {
+     "cap": "Rasio balok-kolom: 230 ≥ 0 terpenuhi",
+     "start": 804.981,
+     "end": 807.11,
+     "row": "Rasio | 230 | terpenuhi"
+    }
+   ],
+   "header": "Kendala | Slack | Tindakan",
+   "end": 807.63
+  },
+  {
+   "key": "link4",
+   "title": "BENANG MERAH",
+   "start": 807.63,
+   "lines": [
+    {
+     "cap": "Stasiun 4 beres",
+     "start": 807.88,
+     "end": 809.287
+    },
+    {
+     "cap": "Beton JIT itu dibeli dari vendor mana?",
+     "start": 809.407,
+     "end": 813.327
+    },
+    {
+     "cap": "→ Stasiun 5: AHP–TOPSIS",
+     "start": 813.447,
+     "end": 816.277
+    }
+   ],
+   "end": 816.797
+  },
+  {
+   "key": "ahp",
+   "title": "5 · AHP · BOBOT KRITERIA",
+   "start": 816.797,
+   "lines": [
+    {
+     "cap": "Matriks perbandingan berpasangan 4 kriteria",
+     "start": 817.047,
+     "end": 820.248
+    },
+    {
+     "cap": "Quality 39,18% — paling berat",
+     "start": 820.368,
+     "end": 824.328
+    },
+    {
+     "cap": "Environment 29,15% · Cost 19,37% · Time 12,30%",
+     "start": 824.448,
+     "end": 829.443
+    },
+    {
+     "cap": "Quality + Environment = 68,33% bobot",
+     "start": 829.563,
+     "end": 833.216
+    }
+   ],
+   "end": 833.736
+  },
+  {
+   "key": "board",
+   "title": "5 · UJI KONSISTENSI AHP",
+   "start": 833.736,
+   "lines": [
+    {
+     "cap": "Normalisasi kolom → rata-rata baris → bobot wᵢ",
+     "start": 833.986,
+     "end": 838.141,
+     "row": "Langkah | normalisasi kolom → rata-rata baris"
+    },
+    {
+     "cap": "λmaks 4,0459",
+     "start": 838.261,
+     "end": 841.073,
+     "row": "λmaks | 4,0459"
+    },
+    {
+     "cap": "CI = (λmaks − n)/(n − 1) = 0,01529 · RI (n=4) 0,90",
+     "start": 841.193,
+     "end": 846.168,
+     "row": "CI / RI | 0,01529 / 0,90"
+    },
+    {
+     "cap": "CR = CI/RI = 1,70% < 10% → KONSISTEN",
+     "start": 846.288,
+     "end": 851.918,
+     "row": "CR | 1,70% < 10% → konsisten"
+    },
+    {
+     "cap": "Catatan: konsisten ≠ objektif",
+     "start": 852.038,
+     "end": 854.982,
+     "row": "Catatan | konsistensi ≠ objektivitas"
+    }
+   ],
+   "header": "Tahap | Hasil",
+   "end": 855.502
+  },
+  {
+   "key": "topsis",
+   "title": "5 · TOPSIS · RANKING VENDOR",
+   "start": 855.502,
+   "lines": [
+    {
+     "cap": "Matriks keputusan: 4 vendor × 4 kriteria (semua benefit)",
+     "start": 855.752,
+     "end": 861.416
+    },
+    {
+     "cap": "Cᵢ = S⁻ / (S⁺ + S⁻) → A 0,6635 · C 0,5734 · B 0,4266 · D 0,4011",
+     "start": 861.536,
+     "end": 868.696
+    },
+    {
+     "cap": "Sensitivitas: A unggul di rentang bobot lebar",
+     "start": 868.816,
+     "end": 874.342
+    },
+    {
+     "cap": "Vendor A utama · Vendor C alternatif",
+     "start": 874.462,
+     "end": 877.697
+    }
+   ],
+   "end": 878.217
+  },
+  {
+   "key": "board",
+   "title": "5 · DETAIL TOPSIS",
+   "start": 878.217,
+   "lines": [
+    {
+     "cap": "Vendor A: cost 5 · time 4 · quality 8 · env 7 → 0,6635",
+     "start": 878.467,
+     "end": 882.464,
+     "row": "Vendor A ★ | 5 | 4 | 8 | 7 | 0,6635"
+    },
+    {
+     "cap": "Vendor C: 3 · 4 · 9 · 7 → 0,5734",
+     "start": 882.584,
+     "end": 886.241,
+     "row": "Vendor C | 3 | 4 | 9 | 7 | 0,5734"
+    },
+    {
+     "cap": "Vendor B: 6 · 6 · 6 · 5 → 0,4266",
+     "start": 886.361,
+     "end": 887.119,
+     "row": "Vendor B | 6 | 6 | 6 | 5 | 0,4266"
+    },
+    {
+     "cap": "Vendor D: 4 · 6 · 7 · 6 → 0,4011",
+     "start": 887.239,
+     "end": 887.97,
+     "row": "Vendor D | 4 | 6 | 7 | 6 | 0,4011"
+    },
+    {
+     "cap": "Rentang A unggul: cost 13–41% · time 0–28% · quality 0–51%",
+     "start": 888.09,
+     "end": 894.449,
+     "row": "Sensitivitas | 13–41% | 0–28% | 0–51% | 0–<100% | A stabil"
+    }
+   ],
+   "header": "Vendor | Cost | Time | Quality | Env | Cᵢ",
+   "end": 894.969
+  },
+  {
+   "key": "integ",
+   "title": "INTEGRASI & REKOMENDASI",
+   "start": 894.969,
+   "lines": [
+    {
+     "cap": "Semua jawaban disambung",
+     "start": 895.219,
+     "end": 897.47
+    },
+    {
+     "cap": "1 · Kesiapan & koordinasi + sinkron jadwal truk  ← Regresi + SEM",
+     "start": 897.59,
+     "end": 904.352
+    },
+    {
+     "cap": "2 · Bekisting 100% → tambah/percepat · cadangan tukang · pakai sisa crane  ← LP",
+     "start": 904.472,
+     "end": 911.602
+    },
+    {
+     "cap": "3 · CSL 95% rebar & plywood: biaya +5,10%, risiko 50,32% → 5%  ← Inventori + LP",
+     "start": 911.722,
+     "end": 918.044
+    },
+    {
+     "cap": "4 · ReadyMix JIT ikut ramalan, kesiapan, kapasitas & cuaca  ← Peramalan + MANOVA",
+     "start": 918.164,
+     "end": 922.839
+    },
+    {
+     "cap": "5 · Vendor A (0,6635) utama · Vendor C (0,5734) alternatif  ← AHP–TOPSIS",
+     "start": 922.959,
+     "end": 929.139
+    }
+   ],
+   "end": 929.659
+  },
+  {
+   "key": "outro",
+   "title": "KESIMPULAN",
+   "start": 929.659,
+   "lines": [
+    {
+     "cap": "Lima pertanyaan. Satu benang merah.",
+     "start": 929.909,
+     "end": 932.38
+    },
+    {
+     "cap": "Dari data → jadi keputusan",
+     "start": 932.5,
+     "end": 934.276
+    },
+    {
+     "cap": "Bukan feeling lagi!",
+     "start": 934.396,
+     "end": 935.682
+    },
+    {
+     "cap": "SI-5101 Analisis Rekayasa · Tugas Besar",
+     "start": 935.802,
+     "end": 936.683
+    }
+   ],
+   "end": 937.203
+  }
+ ]
+}
